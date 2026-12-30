@@ -1,0 +1,5 @@
+{
+  "name": "prototype-backend",
+  "private": true,
+  "description": "Node.js and Express backend placeholder; dependencies are not installed."
+}

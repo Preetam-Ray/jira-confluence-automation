@@ -1,0 +1,7 @@
+services:
+  frontend:
+    image: node:alpine
+    command: ["node", "--version"]
+  backend:
+    image: node:alpine
+    command: ["node", "--version"]
