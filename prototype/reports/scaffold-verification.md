@@ -1,8 +1,8 @@
 # Scaffold Verification Record
 
 **Verification date:** 2026-12-30  
-**Status:** Complete after the 2026-12-30 continuation.  
-**Checked commit:** `24d9af0b6571f4e1d1d597c759409fad6e96caf4`
+**Status:** Complete after final runtime verification on 2026-12-30.
+**Current checked commit:** `e1de88cf6cf37daa6a1bd27569fa930461cea89c`
 
 ## Commands and results
 
@@ -23,7 +23,7 @@
 | Backend dependency scope scan | No PostgreSQL, Jira, or Confluence dependency found. | 0 |
 | Scaffold source scope/security scan | No credential literals, external `fetch` calls, or Jira/Confluence/PostgreSQL markers found in the checked source and manifests. | 0 |
 | `git diff --check -- prototype` | No whitespace errors. | 0 |
-| `git rev-parse HEAD` | Checked commit is the hash recorded above. | 0 |
+| Initial setup `git rev-parse HEAD` | Historical setup checks were performed at `24d9af0b6571f4e1d1d597c759409fad6e96caf4`; final runtime checks are recorded below for current HEAD. | 0 |
 | `git check-ignore -v` for backend/frontend `node_modules` and frontend `dist` | All generated directories are ignored by `prototype/.gitignore`. | 0 |
 
 At the time of the initial record, P4-01 and P4-02 had not been implemented. The continuation results below supersede that interim status and record their completed smoke tests.
@@ -67,3 +67,28 @@ At the time of the initial record, P4-01 and P4-02 had not been implemented. The
 | `git diff --check -- prototype` | No whitespace errors. | 0 |
 
 The first React Router 6 audit found two advisories (moderate and high); the dependency was upgraded to React Router DOM 7.18.8 and the final audit passed. One initial startup retry failed because a stale backend listener and empty Vite lock directory remained from an earlier scaffold run. The identified scaffold processes and exact empty lock directory were cleared; subsequent startup, route, and browser checks passed. The app does not connect to the backend because P4-03 remains blocked pending an approved internal API contract.
+
+## Final runtime verification on current HEAD
+
+**Commit:** `e1de88cf6cf37daa6a1bd27569fa930461cea89c`
+
+| Command / check | Result | Exit code |
+|---|---|---:|
+| In `prototype`: `docker compose config` | Valid configuration; only the declared frontend/backend placeholder services exist. | 0 |
+| In `prototype`: `docker compose up --remove-orphans` | Both containers started, printed Node `v26.15.1`, and exited successfully; these Compose commands do not run the app servers. | 0 |
+| In `prototype`: `docker compose ps -a` after `up` | Both placeholder containers showed `Exited (0)`. | 0 |
+| In `prototype`: `docker compose down --remove-orphans` | Both containers and the Compose network were removed. | 0 |
+| In `prototype`: `docker compose ps -a` after `down` | No Compose containers remain. | 0 |
+| In `prototype/backend`: `npm.cmd start` | Express logged listening on `http://127.0.0.1:3000`; stopped after the HTTP checks. | Started successfully; wrapper exit was `-1` after the intentional process stop. |
+| In `prototype/frontend`: `npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort` | Vite became ready at `http://127.0.0.1:5173/`; stopped after browser checks. | Started successfully; wrapper exit was `-1` after the intentional process stop. |
+| `GET http://127.0.0.1:5173/` | HTTP 200; response referenced `/src/main.jsx`. | 0 |
+| `GET http://127.0.0.1:3000/` and `GET http://127.0.0.1:3000/api/` | HTTP 404 for both; expected because no product/API endpoint is approved. | 0 |
+| Browser check at `http://127.0.0.1:5173/` | Title and heading were “Module 17 training scaffold”; neutral placeholder rendered once. Console errors: 0. Page errors: 0. | Pass |
+| `Stop-Process -Id 11676 -Force; Stop-Process -Id 29188 -Force` | Stopped the exact Vite and Express Node processes started for this check. | 0 |
+| Listener check for ports 3000 and 5173 | Both ports were free after cleanup. | 0 |
+| `git rev-parse HEAD` | Matches the current checked commit above. | 0 |
+
+### Runtime failures versus expected scope
+
+- **Runtime failures:** None in the final check. Compose configuration/startup, local server startup, HTTP reachability, placeholder rendering, and cleanup succeeded.
+- **Expected out-of-scope behavior:** Compose runs only `node --version` placeholders; it does not host the React or Express app. The backend's 404 responses are expected because the route boundary is intentionally empty. The frontend and backend are not connected because P4-03 remains blocked by the missing approved internal API contract. No PostgreSQL service, persistence, Jira integration, or Confluence integration is configured.
