@@ -70,3 +70,9 @@
 - [ ] Document normal, scheduled, bootstrap, and manual catch-up commands; explain week-boundary recovery, checkpoint progression, log/state locations, and common failure recovery steps.
 - [ ] Add clearly fictional sample roster, update, metadata, and generated-report examples; do not use real employee data.
 - [ ] Update the project README to link to the automation instructions and requirements specification.
+
+### Bulk Processing Approach Recommendations
+
+- **Approach 1 – Single Request:** Suitable for small batches of 3–5 files.
+- **Approach 2 – Iterative Rereading:** Suitable for one-time, quality-critical batches of 10–15 files.
+- **Approach 3 – Script-Based Automation:** Recommended for recurring or large-scale bulk processing.
