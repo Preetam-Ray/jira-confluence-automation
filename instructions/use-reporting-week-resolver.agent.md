@@ -1,0 +1,6 @@
+- Use `tools/resolve_reporting_week.py` when a task needs the previous completed Monday–Sunday reporting week in Asia/Kolkata or its corresponding input folder.
+- Execute the script; do not calculate reporting dates or construct the input folder path yourself.
+- For a reproducible reference time, pass `--as-of "YYYY-MM-DDTHH:MM:SS+HH:MM"`; for example, `py -3 .\tools\resolve_reporting_week.py --as-of "2026-12-30T12:00:00+05:30"`. If omitted, the script uses the current timestamp. A timestamp without an offset is interpreted as Asia/Kolkata local time.
+- Parse the script's JSON output and use `week_start`, `week_end`, and `input_folder` exactly as returned. The folder path is based on the reporting week's Monday.
+- If execution fails, the output is not valid JSON, or the selected folder is missing when needed, report the error and stop. Never guess dates or folder paths.
+- Do not modify input files as part of resolving the reporting week.

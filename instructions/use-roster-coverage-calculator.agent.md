@@ -1,0 +1,5 @@
+- Use `tools/calculate_roster_coverage.py` when asked to compare active roster members with submitted weekly update IDs or calculate missing-update coverage.
+- Execute the script; do not manually count members or compare IDs.
+- Pass the roster CSV first and the weekly updates CSV second: `py -3 .\tools\calculate_roster_coverage.py <roster.csv> <weekly_updates.csv>`. Quote either path if it contains spaces.
+- Interpret the JSON fields as `active_member_count`, `received_update_count`, `missing_update_count`, and `missing_members` (each with `team_member_id` and `display_name`). Inactive roster members are excluded from the counts and comparison.
+- If execution returns a non-zero exit code or an error, report it and stop. Do not guess missing members or counts, or present partial results as valid.
