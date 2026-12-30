@@ -4,6 +4,8 @@ Each entry links to an instruction file and briefly describes when to use it.
 
 - [`./instructions/creating-instructions.agent.md`](./creating-instructions.agent.md) — Create and maintain focused, reusable instruction files and catalog entries.
   + Keywords: create instructions, update instructions, instruction catalog, agent instructions
+- [`./instructions/validate-instructions.agent.md`](./validate-instructions.agent.md) — Validate reusable instruction files for purpose, responsibility, inputs, outputs, steps, errors, and consistency.
+  + Keywords: instruction validation, checklist, agent instructions, bulk validation
 - [`./instructions/create-status-report.agent.md`](./create-status-report.agent.md) — Generate concise, factual weekly status reports in Markdown.
   + Keywords: status report, weekly report, accomplishments, blockers, next week
 - [`./instructions/use-reporting-week-resolver.agent.md`](./use-reporting-week-resolver.agent.md) — Determine the previous completed Monday–Sunday reporting week in IST using `tools/resolve_reporting_week.py`.
