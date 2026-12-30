@@ -1,3 +1,4 @@
+# PostgreSQL 15 is an unused training-stack placeholder; its role is unresolved.
 services:
   frontend:
     image: node:alpine
