@@ -1,0 +1,11 @@
+- Keep reusable guidance platform-agnostic in Markdown files under `instructions/`, using the `.agent.md` extension.
+- Give each instruction one focused workflow and a verb-first, hyphenated filename.
+- Write concise, specific, actionable bullet points; avoid unnecessary sections, explanations, and line wrapping.
+- Read an instruction file completely before editing it; preserve useful existing guidance and make targeted changes.
+- Keep `instructions/main.agent.md` as the catalog; add each instruction as a relative link with a brief purpose and relevant Keywords.
+- When a request matches an instruction, read that instruction fully and follow its applicable guidance.
+- Keep IDE-specific entry points and wrappers thin; have them reference the canonical instruction instead of duplicating its content.
+- Use a skill folder when a workflow needs executable code, reference documents, or reusable assets; include only the files and subfolders it needs.
+- Create nested skills only when explicitly requested.
+- Test practical examples before including them, and avoid scaffolding files that are not needed.
+- Adapted from the source guidance at https://github.com/codenjoyme/vibecoding-training/blob/main/instructions/creating-instructions/SKILL.md.
