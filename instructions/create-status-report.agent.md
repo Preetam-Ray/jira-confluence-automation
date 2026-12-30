@@ -1,5 +1,6 @@
 # Weekly Status Report Instructions
 
+- Scope: This is generic report guidance; the ECRM CSV workflow follows `../project_spec.md` and `../reports/template.md` instead.
 - Generate the report in Markdown.
 - Use exactly these sections, in this order: `## Accomplishments`, `## Blockers`, `## Next Week`.
 - Put bullet points under every section; do not use paragraphs, tables, or numbered lists.

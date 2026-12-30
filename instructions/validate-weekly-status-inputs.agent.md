@@ -1,0 +1,15 @@
+- Input format: Read `input/team_roster.csv` with `team_member_id`, `display_name`, and `active`; read `input/weeks/YYYY-MM-DD/weekly_updates.csv` with `team_member_id`, `workstream`, `accomplishments`, `blockers_risks`, `next_week_plan`, `milestone`, `target_date`, and `highlight`; read that week's `report_metadata.csv` with `week_start` and `overall_rag`.
+- Processing steps: Use Python's standard-library CSV support; select the previous completed Monday–Sunday reporting week in IST for normal execution or the explicit next outstanding completed week for manual catch-up.
+- Processing steps: Require unique nonblank roster IDs and accept exactly lowercase `true` or `false` for `active`.
+- Processing steps: Require exactly one metadata row, a real calendar date in strict `YYYY-MM-DD` form for `week_start`, a Monday matching the dated folder and selected reporting week (normal previous-completed-week selection or valid manual catch-up override), and `overall_rag` equal to `Green`, `Amber`, or `Red`.
+- Processing steps: Require the specified update headers; allow blank optional narrative/date values and require every supplied `target_date` to be a real calendar date in strict `YYYY-MM-DD` form.
+- Processing steps: Do not add date-range rules for `target_date`; reject duplicate `team_member_id` values in weekly updates, identifying all duplicate rows without merging, overwriting, or choosing a row.
+- Processing steps: Accept only `Yes` or `No` for `highlight`; reject unknown and inactive team IDs with file and row details.
+- Processing steps: Compare update IDs with active roster IDs and collect missing members without failing solely because an update is missing; use the active roster count as expected count.
+- Processing steps: Reject more than five highlighted rows and do not silently merge, discard, or repair invalid records.
+- Output format: Return one result with `overall_status` (`valid` or `invalid`), `validated_records` (`roster`, `metadata`, and `updates`), `missing_members`, and `validation_errors`.
+- Output format: Set `overall_status` to `invalid` if any validation error exists; in that case set `validated_records` to `null` rather than returning partial records. Otherwise return all validated records and an empty `validation_errors` list.
+- Output format: Return missing active roster members in `missing_members` when the roster and update IDs can be compared reliably; missing members alone do not make `overall_status` invalid. Use `null` when invalid data prevents a reliable comparison.
+- Output format: Shape each `validation_errors` entry as `{file, location, message, correction}`; set `location` to the row and/or field when available and make `correction` actionable.
+- Output format: Never report success when validation errors exist.
+- Constraints and validation: Follow `project_spec.md` and `backlog.md` for the CSV contract; do not add fields, infer business rules, log sensitive narrative contents, or send data to external services.

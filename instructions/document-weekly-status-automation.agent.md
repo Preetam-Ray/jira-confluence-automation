@@ -1,0 +1,11 @@
+- Input format: Read `project_spec.md`, `backlog.md`, the current `README.md`, relevant templates, relevant scripts, and any documentation directly affected by a change before editing.
+- Input format: Treat the specification and backlog as the planned ECRM CSV workflow; inspect source code to establish what is actually implemented.
+- Processing steps: Compare each documentation claim with the specification and implementation; label planned behavior as planned and do not claim it is implemented until verified.
+- Processing steps: Treat `reports/template.md` as the canonical ECRM output structure; label generic report templates as out of scope for the ECRM CSV workflow.
+- Processing steps: Keep the manual CSV workflow distinct from the existing Jira REST workflow in `generate_weekly_status.py`; do not merge their schemas or imply either one implements the other.
+- Processing steps: Update only documentation directly affected by the change, preserve existing useful content, and keep related schemas, paths, schedules, and error guidance consistent.
+- Processing steps: When documenting the ECRM workflow, use only confirmed CSV fields and values, Monday–Sunday period, IST schedule, input cutoff, local output path, manual RAG, summary rules, chronological checkpoint, catch-up commands, and atomic report-writing behavior from the specification and implementation.
+- Processing steps: Use clearly fictional data in examples and exclude credentials, real roster details, and unnecessary sensitive narrative.
+- Output format: Make concise Markdown documentation edits in the existing relevant documentation files; do not change application code or configuration as part of a documentation-only task.
+- Constraints and validation: Do not invent schemas, fields, business rules, or behavior; resolve inconsistencies by checking the source files and asking when the requirement remains unclear.
+- Constraints and validation: Read edited instruction files completely before changing them, preserve unrelated catalog entries, and update the catalog when a relevant instruction is added.

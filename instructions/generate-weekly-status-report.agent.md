@@ -1,0 +1,13 @@
+- Input format: Use validated roster, weekly update, and report-metadata records for the previous completed Monday–Sunday week in IST, or the explicitly selected next outstanding completed week for manual catch-up; obtain `overall_rag` from the manager's metadata row.
+- Input format: Follow `project_spec.md` and `backlog.md` for the local-CSV workflow; `generate_weekly_status.py` currently reads Jira REST data and is a separate workflow, not an implementation of this CSV contract.
+- Processing steps: Normal execution selects the previous completed week in IST. Scheduled catch-up processes outstanding completed weeks oldest-first; manual `--week-start` may select only the next outstanding week except for the initial bootstrap. Never silently skip a week.
+- Processing steps: Read and apply the factual, concise, no-invention guidance in `./instructions/create-status-report.agent.md`; for this workflow, use the ECRM output structure below instead of its generic section list.
+- Processing steps: Follow `reports/template.md` as the only ECRM report structure; put the reporting period and manager-selected RAG at the top and never calculate or change the RAG.
+- Processing steps: Create a deterministic executive summary of 3–5 total concise bullets, using no more than five manager-highlighted updates.
+- Processing steps: If fewer than three updates are highlighted, fill remaining bullets only with factual coverage, progress, delivery-risk, or milestone information present in the input; preserve supplied milestone conditions and label dates as milestone targets.
+- Processing steps: Include received-versus-expected update counts and missing display names in the summary; name an owner only when needed for a blocker or follow-up action.
+- Processing steps: If no rows are highlighted, summarize available structured facts and clearly state that no highlights were marked.
+- Output format: Write Markdown with the reporting period, RAG, and executive summary only to `reports/ecrm-status-<week-start>.md`.
+- Output format: Update the same dated file on a rerun for that week; do not send or publish the report automatically.
+- Constraints and validation: Do not invent accomplishments, progress, impact, priority, owners, or commitments; do not add report sections, use AI, or transmit source data externally.
+- Constraints and validation: More than five highlighted rows or invalid input is an error; missing updates alone are reported and do not prevent generation.
