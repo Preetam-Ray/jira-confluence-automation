@@ -7,8 +7,8 @@
 ## Phase 1: Setup
 
 - [x] Reuse the existing `.venv` and confirm it has Python 3 available; keep the implementation standard-library-only.
-- [ ] Create the input, report-output, log, and test directories from the proposed project layout — GitHub issue #1.
-- [ ] Add a `generate_status_report.py` entry point with a clear `main()` flow and paths resolved relative to the script — GitHub issue #2.
+- [ ] Create the input, report-output, log, and test directories from the proposed project layout — [Preetam-Ray/jira-confluence-automation#1](https://github.com/Preetam-Ray/jira-confluence-automation/issues/1).
+- [ ] Add a `generate_status_report.py` entry point with a clear `main()` flow and paths resolved relative to the script — [Preetam-Ray/jira-confluence-automation#2](https://github.com/Preetam-Ray/jira-confluence-automation/issues/2).
 - [ ] Define shared constants for the reporting timezone (IST), required CSV headers, valid RAG values, and the five-highlight maximum.
 - [ ] Define path and filename conventions for the team roster, dated weekly input folders, output reports, and log file.
 - [ ] Define the chronological checkpoint file at `logs/status_report_state.json` and ignore this local runtime state in Git.
